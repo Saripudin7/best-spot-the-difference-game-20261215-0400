@@ -1,0 +1,83 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Postcards — Seven Shifts</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="logo" aria-hidden="true"><span class="card-a"></span><span class="card-b"></span></div>
+      <div>
+        <h1>Twin Postcards</h1>
+        <p id="tagline">Seven Shifts &middot; spot every change between the twins</p>
+      </div>
+    </div>
+    <div id="hud">
+      <div class="hud-box" id="level-box">
+        <span class="hud-label">Postcard</span>
+        <strong id="level-name">1 · Harbor Dawn</strong>
+      </div>
+      <div class="hud-box accent" id="remain-box">
+        <span class="hud-label">Still hiding</span>
+        <strong><span id="remain-count">7</span> <small>of <span id="total-count">7</span> shifts</small></strong>
+        <div id="found-dots" aria-label="found progress"></div>
+      </div>
+      <div class="hud-box" id="clock-box">
+        <span class="hud-label">Time</span>
+        <strong id="clock">3:00</strong>
+        <div id="time-track"><div id="time-fill"></div></div>
+      </div>
+      <div class="hud-box" id="score-box">
+        <span class="hud-label">Score</span>
+        <strong id="score">0</strong>
+        <small id="streak">streak ×1</small>
+      </div>
+    </div>
+  </header>
+
+  <main id="stage">
+    <section class="panel-wrap">
+      <div class="panel-tag">Original postcard</div>
+      <div class="panel" id="panel-left" tabindex="0" aria-label="Original picture. Click a difference, or move the ring with arrow keys and press Enter."></div>
+    </section>
+    <div id="vs" aria-hidden="true">⇄</div>
+    <section class="panel-wrap">
+      <div class="panel-tag twin">Twin postcard</div>
+      <div class="panel" id="panel-right" tabindex="0" aria-label="Twin picture. Click a difference, or move the ring with arrow keys and press Enter."></div>
+    </section>
+
+    <div id="overlay" class="hidden">
+      <div id="overlay-card">
+        <div id="overlay-kicker">Postcard complete</div>
+        <h2 id="overlay-title">Every shift found!</h2>
+        <p id="overlay-text"></p>
+        <div id="overlay-stars" aria-hidden="true">★★★</div>
+        <div id="overlay-actions">
+          <button id="btn-next" class="primary">Next postcard →</button>
+          <button id="btn-replay">Replay this one</button>
+        </div>
+      </div>
+    </div>
+    <div id="toast" class="hidden" role="status"></div>
+  </main>
+
+  <footer id="controls">
+    <nav id="level-strip" aria-label="Choose a postcard"></nav>
+    <div id="buttons">
+      <button id="btn-hint">💡 Hint <span id="hints-left">(3)</span> <kbd>H</kbd></button>
+      <button id="btn-pause">⏸ Pause <kbd>P</kbd></button>
+      <button id="btn-restart">↻ Restart <kbd>R</kbd></button>
+      <button id="btn-sound">🔊 Sound <kbd>M</kbd></button>
+    </div>
+    <p id="help">Click either picture where they differ &middot; wrong guesses cost 5 seconds &middot;
+      <kbd>←↑↓→</kbd> move the ring, <kbd>Enter</kbd> mark, <kbd>Tab</kbd> switch picture</p>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
